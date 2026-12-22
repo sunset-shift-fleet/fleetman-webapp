@@ -23,7 +23,7 @@ public class RemoteMicroserviceStubImpl implements RemotePositionMicroserviceCal
 	}
 	
 	public static BigDecimal generateRandomBigDecimalFromRange(BigDecimal min, BigDecimal max) {
-	    BigDecimal randomBigDecimal = min.add(new BigDecimal(ThreadLocalRandom.current().nextDouble()).multiply(max.subtract(min)));
+	    BigDecimal randomBigDecimal = min.add(BigDecimal.valueOf(ThreadLocalRandom.current().nextDouble()).multiply(max.subtract(min)));
 	    return randomBigDecimal.setScale(6,RoundingMode.HALF_UP);
 	}
 
