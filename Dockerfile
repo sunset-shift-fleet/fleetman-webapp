@@ -1,4 +1,4 @@
-FROM tomcat:8.5.16-jre8
+FROM tomcat:9.0-jre17
 
 MAINTAINER Richard Chesterwood "contact@virtualpairprogrammers.com"
 

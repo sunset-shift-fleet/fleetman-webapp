@@ -1,4 +1,4 @@
-FROM eclipse-temurin:17u131-jre
+FROM eclipse-temurin:17-jre
 
 MAINTAINER Richard Chesterwood "contact@virtualpairprogrammers.com"
 
