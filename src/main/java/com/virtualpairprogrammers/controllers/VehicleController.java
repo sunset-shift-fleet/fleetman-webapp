@@ -3,7 +3,6 @@ package com.virtualpairprogrammers.controllers;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ThreadLocalRandom;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.simp.SimpMessageSendingOperations;
@@ -99,7 +98,7 @@ public class VehicleController
     	for (Vehicle next: allVehicles)
     	{
     		// Only publish 1 in 10 reports - this makes for random updates, each one approx a second apart
-    		if (ThreadLocalRandom.current().nextDouble() < 0.9) continue;
+    		if (Math.random() < 0.9) continue;
 	    	Position latestPosition = externalService.getLatestPositionForVehicleFromRemoteMicroservice(next.getName());
 	    	this.messagingTemplate.convertAndSend("/vehiclepositions/messages", latestPosition);
     	}
